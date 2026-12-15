@@ -1,0 +1,1213 @@
+/* ===== Design tokens =====
+   BENZCOMILANO. The ground is the purple of the logo's rim and of "MILANO"
+   (#4f3268), drawn as a soft sheet (body::before). Sections and cards are
+   see-through layers over it rather than colours of their own. One accent,
+   the logo's gold paled so it reads as text on purple, carries every
+   highlight. The logo's own dark paper (#1b1025) is used twice: the footer
+   and the one filled card. */
+:root {
+  /* Ground */
+  --ground: #4f3268;
+  --ground-hi: #573d71;
+  --ground-lo: #432a59;
+  --paper: #1b1025;                        /* the logo's dark paper */
+  --band: rgba(27, 16, 37, .24);           /* a darker band: stats, services, steps */
+  --card: rgba(255, 255, 255, .07);        /* see-through cards */
+  --card-border: rgba(255, 255, 255, .13);
+  --field: rgba(27, 16, 37, .42);          /* form fields */
+
+  /* Accent */
+  --accent: #ecd3a0;
+  --accent-deep: #d8b878;
+  --accent-ink: #1b1025;                   /* text on the accent */
+
+  --white: #ffffff;
+
+  /* Text roles, measured against the lightest part of the ground (#573d71).
+     Body text sits on cards too (white 7% over the ground), which is why
+     --text-subtle is kept for placeholders and the copyright line only. */
+  --text-primary:   #fbf8fd;   /* 12.5:1 */
+  --text-secondary: #ece3f3;   /* 10.6:1 - body copy, lists */
+  --text-muted:     #d7c9e3;   /*  7.6:1 - captions, labels (5.4:1 on a card) */
+  --text-subtle:    #cbbcd9;   /*  5.1:1 - placeholders, copyright */
+  --text-accent:    #ecd3a0;   /*  6.2:1 */
+
+  --line: rgba(236, 211, 160, .34);
+  --border-subtle: rgba(255, 255, 255, .12);
+  --surface-accent-wash: rgba(236, 211, 160, .12);
+
+  /* Type roles. Each role is a size and a line height,
+     and every line height is a multiple of 8, so any block of text ends on
+     the 8px grid. The values here are for phones; the larger steps for
+     tablets (768px+) and computers (1024px+) are set near the end of this
+     file. The sizes step rather than slide with the window width, because a
+     sliding size lands between grid lines. */
+  --fs-display: 32px;  --lh-display: 40px;   /* hero title - 40/48 from 360px, see "Phones" below */
+  --fs-h1: 32px;       --lh-h1: 40px;        /* section and page titles */
+  --fs-h2: 24px;       --lh-h2: 32px;        /* card, step and form titles */
+  --fs-lead: 18px;     --lh-lead: 32px;      /* the line under a hero or page title */
+  --fs-body: 18px;     --lh-body: 32px;      /* paragraphs */
+  --fs-small: 16px;    --lh-small: 24px;     /* card text, lists, form fields */
+  --fs-caption: 14px;  --lh-caption: 24px;   /* labels, captions, footer */
+  --fs-eyebrow: 12px;  --lh-eyebrow: 16px;   /* the small gold label above a title */
+  --fs-ui: 16px;       --lh-ui: 24px;        /* buttons, menu, filters, fields - one line in a 48px control */
+
+  --tracking-display: -0.01em;   /* Latin only - large serif titles */
+  --tracking-eyebrow: 0.2em;     /* Latin only - the capitals of the eyebrow */
+
+  /* Spacing: an 8px grid. The number in each name is how many 8px steps it
+     is, so --space-3 is 3 x 8 = 24px. The 4px half step is only for the
+     insides of small parts, such as the gap between an icon and its label.
+     1px borders and outlines are drawn inside the grid and don't count. */
+  --space-half: 4px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 80px;
+  --space-12: 96px;
+  --space-16: 128px;
+
+  /* Layout spacing that grows with the screen (steps at the end of the file). */
+  --section-py: var(--space-8);   /* top and bottom of a section: 64 / 80 / 96 */
+  --gutter: var(--space-2);       /* page side margin: 16 / 32 / 48 */
+  --block-gap: var(--space-6);    /* title block to the content below it: 48 / 64 */
+  --card-pad: var(--space-3);     /* inside a card: 24 / 32 */
+  --grid-gap: var(--space-3);     /* between cards: 24 / 32 */
+  --container-max: 1280px;        /* the widest the content ever gets */
+
+  /* Photos: one shape for every photo in the page - the gallery tiles and the
+     About photo alike, whatever the shape of the file. A portrait photo is
+     cropped to fit (see `focus` in script.js to choose which part stays in
+     view); opening a gallery photo still shows the whole picture. The hero
+     photo is a backdrop that fills the screen, so it is the one exception. */
+  --photo-ratio: 4 / 5;   /* upright, so clothes show from head to toe */
+
+  /* Shape */
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 4px 12px rgba(20, 8, 30, .25);
+  --shadow-md: 0 12px 30px rgba(20, 8, 30, .3);
+  --shadow: 0 20px 50px rgba(20, 8, 30, .38);
+  --shadow-accent: 0 12px 30px rgba(236, 211, 160, .22);
+
+  /* Motion */
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --dur-slow: 480ms;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+
+  /* Fonts and weights, Arabic values. --font-ui is for buttons and the
+     eyebrow label; in Arabic those stay in El Messiri as before. */
+  --font-head: 'El Messiri', serif;
+  --font-body: 'Tajawal', sans-serif;
+  --font-ui: 'El Messiri', serif;
+  --fw-display: 700;   /* hero, section and page titles */
+  --fw-heading: 700;   /* card, step and form titles */
+  --fw-ui: 600;        /* buttons */
+}
+
+/* The fonts follow the language. Only the active language's fonts are
+   downloaded (see the loader in each page's <head>), so these must always
+   name fonts that are actually loaded - a font that isn't falls back to the
+   browser's default serif. Swedish and English: Bodoni Moda for titles and
+   numerals, Jost for everything else, including buttons and the eyebrow. */
+[dir="ltr"] {
+  /* El Messiri only draws Arabic letters inside a Latin title - the word
+     "العربية" in the trust strip - so it matches the Arabic pages instead of
+     falling back to whatever Arabic font the device has. Only its Arabic file
+     is fetched, and only on a page that has such a word. */
+  --font-head: 'Bodoni Moda', 'El Messiri', serif;
+  --font-body: 'Jost', sans-serif;
+  --font-ui: 'Jost', sans-serif;
+  --fw-display: 500;
+  --fw-heading: 600;
+  --fw-ui: 500;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; width: 100%; background: var(--ground); color-scheme: dark; }
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  width: 100%;
+}
+/* The ground: one sheet of the logo's purple, lighter at the top. Fixed, so
+   the sections slide over it and their see-through layers stay even. */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(120% 80% at 85% 0%, rgba(255, 255, 255, .07), transparent 60%),
+    linear-gradient(160deg, var(--ground-hi) 0%, var(--ground) 45%, var(--ground-lo) 100%);
+}
+/* No single word left alone on the last line of a paragraph. */
+p { text-wrap: pretty; }
+img, video, iframe, svg { max-width: 100%; display: block; }
+/* Images carry width/height attributes so the browser can reserve their space
+   before they arrive. Without height:auto the height attribute wins while
+   max-width shrinks the width, and the photo is squashed out of shape. */
+img { height: auto; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* Content never runs wider than --container-max, and never closer to the
+   screen edge than --gutter. */
+.container {
+  width: 100%; max-width: calc(var(--container-max) + 2 * var(--gutter));
+  padding-inline: var(--gutter); margin-inline: auto;
+}
+.section { padding: var(--section-py) 0; }
+
+/* ===== Icons =====
+   Drawn rather than typed. Emoji are rendered by the operating system, so the
+   same character was a different picture on Windows, macOS, Android and iOS -
+   and none of them could be made to match the brand's gold. These inherit
+   colour from their container and size from its font-size. */
+.icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon {
+  width: 1em; height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;      /* keeps 1.5px strokes from clipping at the edge */
+}
+
+/* ===== Accessibility utilities ===== */
+
+/* Visible only to screen readers. */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* Skip link: off-screen until focused, then drops into view. */
+.skip-link {
+  position: fixed; top: 0; inset-inline-start: 0; z-index: 300;
+  transform: translateY(-120%);
+  background: var(--accent); color: var(--accent-ink);
+  padding: var(--space-2) var(--space-3); border-end-end-radius: var(--radius);
+  font-weight: 600; transition: transform .25s var(--ease);
+}
+.skip-link:focus { transform: translateY(0); }
+
+/* A single visible focus indicator for the whole site. :focus-visible means
+   keyboard users get the ring and mouse users don't. Gold on the dark
+   background measures 11.85:1 - far above the 3:1 the standard asks for. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Honour the system "reduce motion" setting. The hero's infinite zoom and
+   the scroll reveals were previously exempt. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  /* Revealed content must still end up visible, never stuck at opacity 0. */
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
+
+h1, h2, h3 {
+  font-family: var(--font-head); font-weight: var(--fw-display);
+  text-wrap: balance;          /* two-line titles split evenly */
+  overflow-wrap: break-word;   /* a long word never runs off the screen */
+}
+h3 { font-weight: var(--fw-heading); }
+[dir="ltr"] h1, [dir="ltr"] h2 { letter-spacing: var(--tracking-display); }
+
+/* ===== Type roles =====
+   Every piece of text on the site uses one of these roles. To change how a
+   role looks, change its tokens at the top of the file - not these rules.
+   Paragraphs need nothing: they take the body role from <body>. */
+.hero-title { font-size: var(--fs-display); line-height: var(--lh-display); }
+.section-head h2, .about-text h2, .contact-info h2, .page-title {
+  font-size: var(--fs-h1); line-height: var(--lh-h1);
+}
+.service-card h3, .step h3, .booking-form h3, .legal h2, .lb-caption, .stat strong {
+  font-size: var(--fs-h2); line-height: var(--lh-h2);
+}
+.hero-sub, .page-lead { font-size: var(--fs-lead); line-height: var(--lh-lead); font-weight: 300; }
+.service-card p, .step p, .footer-links a, .stat > span,
+.contact-list a, .contact-list .ci-value {
+  font-size: var(--fs-small); line-height: var(--lh-small);
+}
+.field label, .contact-list div span, .form-privacy, .form-fallback,
+.copyright, .pp-updated, .about-badge span {
+  font-size: var(--fs-caption); line-height: var(--lh-caption);
+}
+/* Long Swedish compounds ("Kvällsklänningar") may break with a
+   hyphen on phones rather than overflow; on wider screens they fit whole. */
+@media (max-width: 767px) {
+  h1, h2, h3 { hyphens: auto; }
+}
+
+/* ===== Buttons ===== */
+/* 48px tall (40px for .btn-sm), whatever the label. min-height includes the
+   1px border, so the grid holds for outlined buttons too. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1);
+  min-height: 48px;
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+  line-height: var(--lh-ui);
+  font-weight: var(--fw-ui);
+  text-align: center;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .35s, color .35s;
+}
+.btn-sm { min-height: 40px; padding: var(--space-half) var(--space-3); font-size: var(--fs-caption); }
+.btn-block { width: 100%; }
+.btn-main {
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  color: var(--accent-ink);
+  box-shadow: var(--shadow-accent);
+}
+.btn-main:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(236, 211, 160, .32); }
+.btn-outline { border-color: rgba(255, 255, 255, .75); color: var(--white); background: transparent; }
+.btn-outline:hover { background: var(--white); color: var(--accent-ink); transform: translateY(-3px); }
+.btn-dark { background: var(--paper); color: var(--accent); border-color: var(--line); }
+.btn-dark:hover { background: var(--accent); color: var(--accent-ink); transform: translateY(-3px); }
+
+/* ===== Navbar ===== */
+/* 96px tall at the top of the page, 64px once scrolled: 48px controls plus
+   24px or 8px above and below. */
+.navbar {
+  position: fixed; inset: 0 0 auto 0; z-index: 100;
+  padding: var(--space-3) 0;
+  transition: padding .4s var(--ease), background .4s, box-shadow .4s;
+}
+/* The scrolled bar's colour and blur sit on a layer behind it, not on the
+   bar itself: backdrop-filter on .navbar would make it the frame of the
+   position:fixed phone menu inside it, and the open menu would shrink to the
+   bar's 64px. */
+.navbar::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: rgba(52, 31, 71, .86);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: 0 8px 30px rgba(20, 8, 30, .35);
+  opacity: 0; transition: opacity .4s;
+}
+.navbar.scrolled { padding: var(--space-1) 0; }
+.navbar.scrolled::before { opacity: 1; }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-1); }
+/* The logo: the owner's crest, then the name, both cut from the logo file
+   (assets/logo/). Pictures, so they never change with the language. */
+.logo { display: flex; align-items: center; gap: var(--space-1); flex-shrink: 0; min-width: 0; }
+.logo img { width: auto; }
+.logo-crest { height: 48px; filter: drop-shadow(0 2px 6px rgba(20, 8, 30, .45)); }
+.logo-name { height: 22px; }
+/* The narrowest phones keep the crest only; the name would push the
+   language buttons off the screen. */
+@media (max-width: 419px) { .logo-name { display: none; } }
+.nav-links {
+  position: fixed; inset: 0 0 0 auto; width: 78%; max-width: 320px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: var(--space-3); background: rgba(38, 22, 52, .97); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  transform: translateX(100%); box-shadow: -10px 0 40px rgba(20, 8, 30, .5);
+  z-index: 101; padding: 0 var(--space-3);
+  /* Sliding the panel off-screen hid it visually but left its links in the
+     keyboard tab order, so Tab sent focus to invisible links beyond the edge
+     of the screen. visibility:hidden takes them out of the tab order; the
+     delay lets the slide-out animation finish before it applies. */
+  visibility: hidden;
+  transition: transform .4s var(--ease), visibility 0s linear .4s;
+}
+.nav-links.open {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform .4s var(--ease), visibility 0s;
+}
+.nav-links a { font-weight: 500; font-size: var(--fs-ui); line-height: var(--lh-ui); position: relative; transition: color .3s; }
+.nav-links a:not(.nav-cta)::after {
+  content: ''; position: absolute; bottom: calc(-1 * var(--space-1)); inset-inline-start: 0;
+  width: 0; height: 2px; background: var(--accent); transition: width .3s var(--ease);
+}
+.nav-links a:not(.nav-cta):hover { color: var(--accent); }
+.nav-links a:not(.nav-cta):hover::after { width: 100%; }
+.nav-cta {
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  color: var(--accent-ink); padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); font-weight: 600;
+  transition: transform .3s var(--ease), box-shadow .3s;
+}
+.nav-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(236, 211, 160, .3); }
+.nav-actions { display: flex; align-items: center; gap: var(--space-half); }
+
+/* The buttons fill the pill, so the switch is 48px tall like every other
+   control in the header. */
+.lang-switch {
+  display: flex; background: rgba(255,255,255,.06);
+  box-shadow: inset 0 0 0 1px var(--line);   /* an outline that adds no height */
+  border-radius: var(--radius-pill); flex-shrink: 0;
+}
+.lang-btn {
+  background: none; border: 0; cursor: pointer; color: var(--text-muted); font-family: var(--font-body);
+  font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: .5px; padding: 0 var(--space-1); border-radius: var(--radius-pill);
+  transition: all .3s var(--ease);
+  /* Was 27x29px - the smallest control on the site, and one of the most
+     useful. 48px is a comfortable touch target on every phone. */
+  min-width: 48px; min-height: 48px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+/* The narrowest phones can't fit three 48px buttons beside the logo, so
+   they narrow to 40px - still well above the 24px minimum - and stay 48px tall. */
+@media (max-width: 359px) {
+  .lang-btn { min-width: 40px; }
+}
+.lang-btn:hover { color: var(--accent); }
+.lang-btn.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: var(--accent-ink);
+}
+
+@media (max-width: 1023px) {
+  [dir="rtl"] .nav-links {
+    inset: 0 auto 0 0; transform: translateX(-100%);
+    box-shadow: 10px 0 40px rgba(20, 8, 30, .5);
+  }
+  [dir="rtl"] .nav-links.open { transform: translateX(0); }
+  html:has(.nav-links.open) { overflow: hidden; }
+  /* The page behind the open menu is dimmed; a tap on it closes the menu
+     (script.js). Drawn by the header, under the panel and its button. */
+  .navbar::after {
+    content: ''; position: fixed; inset: 0; z-index: 100;
+    background: rgba(20, 8, 30, .55);
+    opacity: 0; visibility: hidden; transition: opacity .4s var(--ease), visibility 0s linear .4s;
+  }
+  .navbar.menu-open::after { opacity: 1; visibility: visible; transition: opacity .4s var(--ease), visibility 0s; }
+}
+
+.nav-toggle {
+  display: flex; flex-direction: column; gap: 5px; background: none; border: 0; cursor: pointer;
+  padding: 0; z-index: 102; position: relative; flex-shrink: 0;
+  align-items: center; justify-content: center;
+  width: 48px; height: 48px;   /* touch target */
+}
+.nav-toggle span { width: 26px; height: 2px; background: var(--white); transition: .3s; }
+/* Open, the three lines become a cross: the same button closes the menu.
+   Each line is 2px tall with 5px between, so the outer two move 7px in. */
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ===== Hero =====
+   The headline beside the shop's film; on phones the film comes first, as
+   an upright strip, and the headline under it. The film sits in a frame
+   with the logo's dark paper behind it, so nothing jumps while it loads. */
+.hero {
+  position: relative;
+  /* clears the fixed navbar (96px) */
+  padding-block: calc(var(--space-12) + var(--space-1)) var(--section-py);
+}
+.hero-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: center; }
+.hero-media {
+  order: -1;   /* above the headline on phones */
+  position: relative; overflow: hidden;
+  border-radius: var(--radius-lg);
+  aspect-ratio: 4 / 5; max-height: 62svh; width: 100%;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--card-border);
+}
+.hero-media picture, .hero-poster, .hero-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+}
+.hero-video { opacity: 0; transition: opacity .8s var(--ease); }
+.hero-media.is-playing .hero-video { opacity: 1; }
+/* Arabic reads from the right, so the film is turned around to match. */
+[dir="rtl"] .hero-poster, [dir="rtl"] .hero-video { transform: scaleX(-1); }
+.hero-play {
+  position: absolute; bottom: var(--space-2); inset-inline-end: var(--space-2); z-index: 2;
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(27, 16, 37, .62); color: var(--white); border: 1px solid rgba(255, 255, 255, .35);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  cursor: pointer; font-size: 20px; transition: background .3s, color .3s;
+}
+.hero-play[hidden] { display: none; }
+.hero-play:hover { background: var(--accent); color: var(--accent-ink); }
+.hero-play .icon-play { display: none; }
+.hero-play .icon-play path { fill: currentColor; }
+.hero-play.is-paused .icon-play { display: block; }
+.hero-play.is-paused .icon-pause { display: none; }
+
+.hero-kicker {
+  color: var(--accent); font-family: var(--font-ui); font-weight: 600;
+  font-size: var(--fs-eyebrow); line-height: var(--lh-eyebrow); margin-bottom: var(--space-2);
+}
+.hero-title { margin-bottom: var(--space-3); }
+.hero-title .grad {
+  background: linear-gradient(135deg, var(--white), var(--accent) 60%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+/* Swedish and English mark the highlighted words with the title font's
+   italic, in the accent. Arabic has no italic, so it keeps the gradient. */
+[dir="ltr"] .hero-title .grad {
+  font-style: italic; color: var(--accent);
+  background: none; -webkit-text-fill-color: currentColor;
+}
+.hero-sub { color: var(--text-secondary); max-width: 560px; margin-bottom: var(--space-4); }
+.hero-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.hero-actions .btn { flex: 1 1 auto; text-align: center; }
+
+/* ===== Stats ===== */
+.stats { background: var(--band); padding: var(--block-gap) 0; border-block: 1px solid var(--line); }
+/* Three facts, each exactly two lines: an accent title over a caption.
+   All three titles share one size (the card-title role) and one colour.
+   Side by side from 1024px; stacked below that. */
+.stats-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); text-align: center; }
+.stat strong {
+  display: block; font-family: var(--font-head); font-weight: var(--fw-display);
+  color: var(--accent);
+}
+.stat > span { color: var(--text-muted); margin-top: var(--space-1); display: block; }
+
+/* ===== How it works ===== */
+.steps-section { background: var(--band); }
+/* <ol> for the semantics - these are four steps in order - but the visible
+   numbers are the gold discs below, so the native markers are hidden. */
+.steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--grid-gap); list-style: none; }
+.step {
+  position: relative;
+  background: var(--card); border: 1px solid var(--card-border);
+  border-radius: var(--radius); padding: var(--space-4) var(--space-3);
+  transition: border-color var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
+}
+.step:hover { border-color: var(--accent); transform: translateY(-4px); }
+.step-num {
+  display: grid; place-items: center;
+  width: 48px; height: 48px; border-radius: 50%;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-head); font-weight: var(--fw-display); font-size: var(--fs-lead); line-height: var(--lh-ui);
+  color: var(--accent);
+  background: var(--surface-accent-wash); border: 1px solid var(--line);
+}
+.step h3 { margin-bottom: var(--space-1); color: var(--text-primary); }
+.step p { color: var(--text-muted); }
+
+/* ===== Section heads ===== */
+.section-head { text-align: center; max-width: 640px; margin: 0 auto var(--block-gap); }
+/* The eyebrow: the small gold label above a section title. */
+.section-tag {
+  display: inline-block; color: var(--accent); font-weight: 600;
+  font-family: var(--font-ui); margin-bottom: var(--space-2);
+  font-size: var(--fs-eyebrow); line-height: var(--lh-eyebrow);
+  /* No letter-spacing or uppercase here: this is the default that Arabic
+     gets. Arabic is cursive - its letters join - so spacing them apart
+     breaks the letterforms, and it has no upper case to transform. Both are
+     applied under [dir="ltr"] below instead. */
+}
+.section-head h2 { margin-bottom: var(--space-3); }
+.section-head p { color: var(--text-muted); }
+
+/* ===== Gallery ===== */
+.gallery-section { background: transparent; }
+.filters { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-1); margin-bottom: var(--space-2); }
+.filter {
+  display: inline-flex; align-items: center; min-height: 40px;
+  background: transparent; color: var(--text-muted); border: 1px solid var(--line);
+  padding: 0 var(--space-3); border-radius: var(--radius-pill); cursor: pointer; font-family: var(--font-body);
+  font-size: var(--fs-ui); line-height: var(--lh-ui); font-weight: 500; transition: all .3s var(--ease);
+}
+.filter[hidden] { display: none; }   /* a category with no photos yet - see script.js */
+.filter:hover { color: var(--accent); border-color: var(--accent); }
+.filter.active { background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: var(--accent-ink); border-color: transparent; }
+.price-note { text-align: center; color: var(--text-muted); margin-bottom: var(--space-4);
+  font-size: var(--fs-caption); line-height: var(--lh-caption); }
+/* Without JavaScript there is no gallery: say so instead of showing nothing. */
+.nojs-note { display: none; text-align: center; color: var(--text-secondary); }
+html:not(.js) .nojs-note { display: block; }
+html:not(.js) .filters, html:not(.js) .price-note { display: none; }
+
+/* Two columns from the smallest phone: a shop shows several garments at
+   once. Three from 768px. */
+.gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.g-item {
+  display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius);
+  background: var(--card); border: 1px solid var(--card-border);
+}
+/* The photo is a button so it can be reached and opened by keyboard. Every
+   tile the same upright shape. */
+.g-btn {
+  display: block; position: relative; width: 100%; aspect-ratio: var(--photo-ratio); overflow: hidden;
+  padding: 0; border: 0; background: var(--paper); cursor: pointer; color: inherit;
+  font: inherit; text-align: inherit;
+}
+.g-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: -5px; border-radius: var(--radius); }
+.g-btn img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+.g-btn:hover img, .g-btn:focus-visible img { transform: scale(1.06); }
+.g-zoom {
+  position: absolute; top: var(--space-1); inset-inline-end: var(--space-1); width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(27, 16, 37, .6); color: var(--white); display: grid; place-items: center;
+  font-size: 18px; opacity: 0; transform: scale(.6); transition: all .4s var(--ease);
+}
+.g-btn:hover .g-zoom, .g-btn:focus-visible .g-zoom { opacity: 1; transform: scale(1); }
+/* Under the photo: name and price, and the basket button at the corner -
+   under the photo, so it never covers a face. */
+.g-info {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-1);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-2);
+  padding-inline: var(--space-2) var(--space-1);
+}
+.g-text { min-width: 0; display: flex; flex-direction: column; }
+.g-title {
+  font-family: var(--font-head); font-weight: var(--fw-heading); color: var(--text-primary);
+  font-size: var(--fs-small); line-height: var(--lh-small);
+  /* a long word ("Aftonklänning") breaks with a hyphen instead of running
+     under the basket button */
+  overflow-wrap: break-word; hyphens: auto;
+}
+.g-price { color: var(--accent); font-weight: 500; font-size: var(--fs-caption); line-height: var(--lh-caption); }
+.g-add {
+  flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--surface-accent-wash); color: var(--accent); border: 1px solid var(--line);
+  cursor: pointer; font-size: 22px; transition: background .3s, color .3s, transform .3s var(--ease);
+}
+.g-add:hover { background: var(--accent); color: var(--accent-ink); transform: translateY(-2px); }
+.g-add.in-cart { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+
+/* ===== Services ===== */
+.services-section { background: var(--band); }
+/* Every grid column is minmax(0, 1fr) rather than plain 1fr: a plain 1fr
+   column refuses to get narrower than its longest word, and at 320px
+   a long Swedish compound pushed these cards off the edge of the screen.
+   Now the word wraps inside its card instead. */
+.services-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--grid-gap); }
+.service-card {
+  background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius);
+  padding: calc(var(--card-pad) + var(--space-1)) var(--card-pad);   /* 32/24, then 40/32 */
+  text-align: center; transition: transform .4s var(--ease), border-color .4s, box-shadow .4s;
+}
+.service-card:hover { transform: translateY(-8px); border-color: var(--accent); box-shadow: var(--shadow); }
+.service-icon {
+  width: 80px; height: 80px; margin: 0 auto var(--space-3); border-radius: 50%;
+  font-size: 32px; color: var(--accent);
+  display: grid; place-items: center; background: var(--surface-accent-wash); border: 1px solid var(--line);
+}
+.service-card h3 { margin-bottom: var(--space-1); color: var(--accent); }
+.service-card p { color: var(--text-muted); }
+/* The one filled card: the logo's dark paper. */
+.service-card--cta {
+  background: var(--paper);
+  border-color: var(--line); display: flex; flex-direction: column; justify-content: center; align-items: center;
+}
+/* Title to text as in every card (8px), then a clear step down to the button. */
+.service-card--cta .btn { margin-top: var(--space-3); }
+.service-card--cta h3 { color: var(--white); }
+
+/* ===== Standalone page head (integritet.html) ===== */
+/* No full-height hero here, so this clears the fixed navbar and gives the
+   page a title block of its own. */
+.page-head {
+  padding-top: var(--space-16);    /* 96px navbar + 32px; 160px from 1024px */
+  padding-bottom: var(--space-2);
+  text-align: center;
+}
+.page-title { max-width: 24ch; margin-inline: auto; }
+.page-lead {
+  color: var(--text-muted);
+  max-width: 62ch; margin: var(--space-3) auto 0;
+}
+/* Current page in the nav, for people who navigate by keyboard or reading
+   order rather than by looking at the highlight. */
+.nav-links a[aria-current="page"] { color: var(--accent); }
+.nav-links a[aria-current="page"]:not(.nav-cta)::after { width: 100%; }
+
+/* ===== Privacy policy page (integritet.html) ===== */
+.pp-updated { margin-top: var(--space-2); color: var(--text-subtle); }
+.legal-section { padding-top: var(--space-4); }
+/* A readable measure for long-form text: about 65 characters a line. */
+.legal { max-width: calc(65ch + 2 * var(--gutter)); margin-inline: auto; }
+/* A heading sits closer to the text it introduces than to the text above it. */
+.legal h2 {
+  color: var(--accent);
+  margin: var(--space-6) 0 var(--space-2);
+}
+.legal h2:first-child { margin-top: 0; }
+.legal p { color: var(--text-secondary); }
+/* A phone number split across two lines is easy to misdial. */
+.legal a[href^="tel:"] { white-space: nowrap; }
+
+/* Back link at the foot of the privacy page. */
+.wd-back-wrap { padding-bottom: var(--section-py); text-align: center; }
+.wd-back {
+  display: inline-block; color: var(--accent); font-weight: 500;
+  padding: var(--space-1) var(--space-half); transition: color .3s;   /* 8 + 32px line + 8 = 48px tall */
+}
+/* "Back" points left in Swedish and English and right in Arabic, so the arrow
+   lives in CSS rather than in the translated string. */
+.wd-back::before { content: '\2190'; margin-inline-end: var(--space-1); }
+[dir="rtl"] .wd-back::before { content: '\2192'; }
+.wd-back:hover { color: var(--white); }
+
+/* ===== About ===== */
+.about-section { background: transparent; }
+.about-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); align-items: center; }
+.about-media { position: relative; width: 100%; max-width: 440px; margin-inline: auto; }
+.about-media img {
+  width: 100%; aspect-ratio: var(--photo-ratio); object-fit: cover;   /* the same shape as the gallery */
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.about-badge {
+  position: absolute; bottom: calc(-1 * var(--space-3)); left: 50%; transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  color: var(--accent-ink); padding: var(--space-2) var(--space-3); border-radius: var(--radius); text-align: center; box-shadow: var(--shadow);
+  white-space: nowrap;
+}
+.about-badge strong { display: block; font-family: var(--font-head); font-weight: var(--fw-display); font-size: 32px; line-height: 32px; }
+.about-badge span { font-weight: 600; }
+.about-text h2 { margin-bottom: var(--space-3); }
+.about-text p { color: var(--text-secondary); margin-bottom: var(--space-3); }
+.about-text strong { color: var(--accent); }
+.about-list { margin: var(--space-3) 0 var(--space-4); display: grid; gap: var(--space-1); }
+.about-list li { position: relative; padding-inline-start: var(--space-4); color: var(--text-secondary); }
+/* Drawn as a rotated square rather than the ✦ character, which falls back to
+   a missing-glyph box in fonts that don't carry it. */
+.about-list li::before {
+  content: ''; position: absolute; inset-inline-start: 1px; top: .72em;
+  width: 7px; height: 7px; background: var(--accent); transform: rotate(45deg);
+}
+
+/* ===== Contact ===== */
+.contact-section { background: transparent; }
+.contact-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+.contact-info h2 { margin-bottom: var(--space-3); }
+.contact-info > p { color: var(--text-muted); margin-bottom: var(--space-4); }
+.contact-list { display: grid; gap: var(--space-3); margin-bottom: var(--space-4); }
+.contact-list li { display: flex; align-items: center; gap: var(--space-2); }
+/* 48px circle beside a 24px label over a 24px value - the pair is exactly
+   as tall as the icon. */
+.ci-icon {
+  width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center;
+  font-size: 24px; color: var(--accent);
+  background: var(--surface-accent-wash); border: 1px solid var(--line);
+}
+/* Scoped to the label span inside the text column. As `.contact-list span`
+   this also matched .ci-icon - a plain <span> - and shrank the icon circles'
+   font-size to 14px, which had been quietly undersizing them all along. */
+.contact-list div span { color: var(--text-muted); display: block; }
+/* A contact line that isn't a link (the service area) - reads like the links. */
+.contact-list .ci-value { color: var(--text-primary); font-weight: 500; }
+/* inline-block with a 24px line: the link is a full 24px tap target */
+.contact-list a { color: var(--white); font-weight: 500; transition: color .3s; display: inline-block; }
+.contact-list a:hover { color: var(--accent); }
+.socials { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.social-icon {
+  width: 48px; height: 48px; display: grid; place-items: center;
+  border: 1px solid var(--line); border-radius: 50%; color: var(--text-muted); transition: all .3s var(--ease);
+}
+.social-icon svg { width: 20px; height: 20px; }
+.social-icon:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); transform: translateY(-2px); }
+
+.booking-form {
+  background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius);
+  padding: var(--card-pad); box-shadow: var(--shadow); max-width: 100%;
+}
+.booking-form h3 { margin-bottom: var(--space-3); color: var(--accent); }
+.field { margin-bottom: var(--space-3); }
+/* Side by side from 768px. Stacked, the fields' own margins space them, so
+   the row adds no gap of its own on top. */
+.field-row { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--space-3); }
+.field label { display: block; margin-bottom: var(--space-1); color: var(--text-secondary); }
+/* 48px tall, like the buttons. 16px text also stops iPhones zooming in. */
+.field input, .field select, .field textarea {
+  width: 100%; max-width: 100%; min-height: 48px; padding: var(--space-1) var(--space-2);
+  background: var(--field); border: 1px solid rgba(255,255,255,.16);
+  border-radius: var(--radius-sm); color: var(--white); font-family: var(--font-body);
+  font-size: var(--fs-small); line-height: var(--lh-ui); transition: border-color .3s;
+}
+/* Border change alone is too subtle to serve as a focus indicator, so the
+   site-wide focus ring above is left in place rather than cancelled. */
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+.field input::placeholder, .field textarea::placeholder { color: var(--text-subtle); opacity: 1; }
+.field textarea { resize: vertical; }
+[dir="rtl"] .field input[type="tel"], [dir="rtl"] .field input[type="email"] { direction: ltr; text-align: right; }
+/* Two ways to send, one of them the main one: the gold email button, then
+   "or send via WhatsApp" as a line of text under it. */
+.form-actions { display: grid; gap: var(--space-1); }
+
+/* .btn already lays the icon out beside the label, 8px apart. */
+.form-submit .icon { font-size: 20px; }
+.form-submit:disabled { opacity: .55; cursor: progress; transform: none; }
+
+/* The WhatsApp alternative. The link is a real submit button styled as a
+   link; the line is 48px tall so it is still an easy tap. In Arabic the
+   words simply flow the other way. */
+.form-alt {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: var(--space-1); min-height: 48px;
+  color: var(--text-muted); font-size: var(--fs-ui); line-height: var(--lh-ui);
+}
+.form-alt-link {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  min-height: 48px; padding: 0 var(--space-half);
+  background: none; border: 0; cursor: pointer;
+  font: inherit; font-weight: 500; color: var(--accent);
+  text-decoration: underline; text-underline-offset: 4px;
+  transition: color .3s;
+}
+.form-alt-link:hover { color: var(--text-primary); }
+.form-alt-link .icon { font-size: 20px; }
+.form-alt-link:disabled { opacity: .55; cursor: progress; }
+html:not(.js) .form-alt { display: none; }
+
+/* The spam trap: out of the layout and invisible. It is already hidden from
+   screen readers and skipped by Tab in the markup. */
+.hp-field {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; opacity: 0; pointer-events: none;
+}
+
+/* What happens to the visitor's details - required when a form collects
+   personal data, and short enough that people actually read it. */
+.form-privacy {
+  margin-top: var(--space-2);
+  color: var(--text-muted);   /* --text-subtle is only 4.2:1 on the form card */
+  text-align: center;
+}
+
+/* Links inside running text: the privacy note and the privacy page. */
+.form-privacy a, .legal a {
+  color: var(--accent);
+  text-decoration: underline; text-underline-offset: 3px;
+  padding-block: var(--space-half);   /* lifts the tap area to 24px+ without moving the text */
+}
+.form-privacy a:hover, .legal a:hover { color: var(--text-primary); }
+
+/* The live region is always in the page (so screen readers announce every
+   change) but only draws its box while a message is showing. */
+.form-status { margin-top: var(--space-2); }
+.form-status[data-state] {
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-accent-wash);
+}
+.form-note { color: var(--accent); text-align: center; font-weight: 600; }
+.form-fail-wa { margin-top: var(--space-2); }
+.form-fallback {
+  display: block; margin-top: var(--space-1); text-align: center;
+  color: var(--text-secondary); text-decoration: underline;
+}
+.form-fallback:hover { color: var(--accent); }
+
+/* ===== Footer ===== */
+/* The footer stands on the logo's own dark paper, so the whole logo -
+   gold, purple rim and all - sits on the ground it was drawn for. */
+.footer { background: var(--paper); padding: var(--space-8) 0 var(--space-4); border-top: 1px solid var(--line); }
+.footer-inner { text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
+.footer-logo { display: block; width: 200px; max-width: 60vw; }
+.footer-logo img { width: 100%; }
+.footer-links { display: flex; gap: var(--space-3); flex-wrap: wrap; justify-content: center; }
+.footer-links a { color: var(--text-secondary); transition: color .3s; }
+.footer-links a:hover { color: var(--accent); }
+.copyright { color: var(--text-subtle); margin-top: var(--space-1); }
+/* "© 2026 BENZCOMILANO." and "All rights reserved." each stay whole: the line
+   is one line wherever it fits, and on a narrow phone it can only break
+   between the two, never inside either. */
+.copyright > span { white-space: nowrap; }
+
+/* ===== Lightbox ===== */
+.lightbox {
+  position: fixed; inset: 0; z-index: 200; background: rgba(20, 10, 28, .95); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center;
+}
+.lightbox.open { display: flex; animation: fadeIn .3s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.lightbox img { max-width: 88vw; max-height: 80vh; border-radius: 8px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.lb-close, .lb-nav {
+  position: absolute; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+  color: var(--white); cursor: pointer; transition: all .3s var(--ease); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.lb-close { top: var(--space-3); inset-inline-end: var(--space-3); width: 48px; height: 48px; border-radius: 50%; font-size: 24px; }
+.lb-nav { top: 50%; transform: translateY(-50%); width: 56px; height: 56px; border-radius: 50%; font-size: 32px; line-height: 1; }
+.lb-prev { inset-inline-start: var(--space-3); }
+.lb-next { inset-inline-end: var(--space-3); }
+.lb-close:hover, .lb-nav:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+/* width: max-content keeps a short caption on one line: centred with
+   left:50%, its box would otherwise be squeezed to half the screen and wrap. */
+.lb-caption {
+  position: absolute; bottom: var(--space-3); left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: calc(100vw - 2 * var(--space-3)); text-align: center;
+  color: var(--accent); font-family: var(--font-head); font-weight: var(--fw-heading);
+}
+
+/* ===== Basket button (header) =====
+   Shown by script.js; the small disc counts the pieces. */
+.cart-btn {
+  position: relative; width: 48px; height: 48px; flex-shrink: 0;
+  display: grid; place-items: center; border-radius: 50%;
+  background: none; border: 0; cursor: pointer; color: var(--white); font-size: 24px;
+  transition: color .3s;
+}
+.cart-btn[hidden] { display: none; }
+.cart-btn:hover { color: var(--accent); }
+.cart-count {
+  position: absolute; top: 4px; inset-inline-end: 2px;
+  min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px;
+  display: none; place-items: center;
+  background: var(--accent); color: var(--accent-ink);
+  font: 700 12px/20px var(--font-body); text-align: center;
+}
+.cart-btn.has-items .cart-count { display: grid; }
+.cart-btn.bump { animation: cartBump .5s var(--ease); }
+@keyframes cartBump { 30% { transform: scale(1.22); } 100% { transform: scale(1); } }
+
+/* ===== Basket panel =====
+   A <dialog>: a panel from the side on wider screens, full width on phones.
+   Its own scroll, so a long basket never scrolls the page behind it. */
+.cart {
+  margin: 0; margin-inline-start: auto;
+  width: min(440px, 100vw); max-width: 100vw; height: 100%; max-height: 100%;
+  padding: var(--space-3); border: 0; border-inline-start: 1px solid var(--line);
+  background: #2b1a3b; color: var(--text-primary);
+  box-shadow: -20px 0 60px rgba(10, 4, 16, .5);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.cart[open] { display: flex; flex-direction: column; animation: cartIn .35s var(--ease); }
+@keyframes cartIn { from { transform: translateX(40px); opacity: 0; } }
+[dir="rtl"] .cart[open] { animation-name: cartInRtl; }
+@keyframes cartInRtl { from { transform: translateX(-40px); opacity: 0; } }
+/* While the basket is open the page behind it does not scroll. Done in CSS
+   rather than script, so it follows the dialog's real state however it was
+   closed (button, Escape, a click outside). */
+html:has(.cart[open]) { overflow: hidden; }
+.cart::backdrop { background: rgba(14, 6, 20, .6); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.cart-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
+.cart-head h2 { font-size: var(--fs-h2); line-height: var(--lh-h2); color: var(--accent); }
+.cart-close {
+  width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .2);
+  color: var(--white); cursor: pointer; font-size: 20px; transition: all .3s var(--ease);
+}
+.cart-close:hover { background: var(--accent); color: var(--accent-ink); }
+.cart-empty { color: var(--text-secondary); }
+.cart-list { display: grid; gap: var(--space-2); }
+/* Photo beside the details; the remove button sits in the corner, so the
+   size and colour fields get the whole width beside the photo. */
+.cart-line {
+  position: relative;
+  display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--space-2); align-items: start;
+  padding: var(--space-2); border-radius: var(--radius); background: var(--card); border: 1px solid var(--card-border);
+}
+.cart-line-title, .cart-line-price { padding-inline-end: 44px; }
+.cart-line img { width: 72px; height: 90px; object-fit: cover; border-radius: var(--radius-sm); }
+.cart-line-title { font-family: var(--font-head); font-weight: var(--fw-heading); line-height: var(--lh-small); font-size: var(--fs-small); }
+.cart-line-price { color: var(--accent); font-size: var(--fs-caption); line-height: var(--lh-caption); margin-bottom: var(--space-1); }
+.cart-fields { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-1) var(--space-1); align-items: center; }
+.cart-fields label { color: var(--text-muted); font-size: var(--fs-caption); line-height: var(--lh-caption); }
+.cart-fields input, .cart-fields select {
+  width: 100%; min-height: 40px; padding: var(--space-half) var(--space-1);
+  background: var(--field); border: 1px solid rgba(255, 255, 255, .16); border-radius: var(--radius-sm);
+  color: var(--white); font: 400 var(--fs-ui)/var(--lh-ui) var(--font-body);
+}
+.cart-fields select { width: auto; min-width: 64px; }
+.cart-fields input::placeholder { color: var(--text-subtle); opacity: 1; }
+.cart-remove {
+  position: absolute; top: var(--space-1); inset-inline-end: var(--space-1);
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: none; border: 1px solid transparent; color: var(--text-muted); cursor: pointer; font-size: 20px;
+  transition: all .3s var(--ease);
+}
+.cart-remove:hover { color: var(--white); border-color: rgba(255, 255, 255, .3); }
+.cart-foot { margin-top: auto; padding-top: var(--space-3); display: grid; gap: var(--space-2); }
+.cart-foot[hidden] { display: none; }
+.cart-total { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2);
+  border-top: 1px solid var(--line); padding-top: var(--space-2); }
+.cart-total strong { color: var(--accent); font-family: var(--font-head); font-size: var(--fs-h2); line-height: var(--lh-h2); }
+.cart-note { color: var(--text-muted); font-size: var(--fs-caption); line-height: var(--lh-caption); }
+.cart-clear {
+  justify-self: center; min-height: 48px; padding: 0 var(--space-2);
+  background: none; border: 0; cursor: pointer; color: var(--text-muted);
+  font: inherit; font-size: var(--fs-caption); text-decoration: underline; text-underline-offset: 4px;
+}
+.cart-clear:hover { color: var(--white); }
+
+/* ===== Basket summary in the form ===== */
+.form-cart {
+  margin-bottom: var(--space-3); padding: var(--space-2);
+  border-radius: var(--radius-sm); background: var(--surface-accent-wash); border: 1px solid var(--line);
+}
+.form-cart[hidden] { display: none; }
+.form-cart-head { display: flex; align-items: center; gap: var(--space-1); color: var(--accent); font-weight: 600; }
+.form-cart-head .icon { font-size: 20px; }
+.form-cart-list { margin: var(--space-1) 0; display: grid; gap: var(--space-half); list-style: disc; padding-inline-start: var(--space-3); }
+.form-cart-list li { color: var(--text-secondary); font-size: var(--fs-small); line-height: var(--lh-small); }
+.form-cart-edit {
+  min-height: 40px; background: none; border: 0; padding: 0; cursor: pointer;
+  color: var(--accent); font: inherit; font-size: var(--fs-caption); text-decoration: underline; text-underline-offset: 4px;
+}
+.form-cart-edit:hover { color: var(--white); }
+
+/* The date field's calendar button is drawn dark by default; on this ground
+   it has to be light to be seen. */
+.field input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1) brightness(1.4); opacity: .85; cursor: pointer; }
+.field select option { background: #2b1a3b; color: var(--white); }
+
+/* ===== LTR (English / Swedish) typography & direction =====
+   Fonts, weights and line heights come from the tokens at the top; what is
+   left here is what only Latin script gets. */
+/* Latin-only typographic treatments. Arabic never receives letter-spacing:
+   previously .section-tag gave it 3px - MORE than the 2px Latin got - which
+   pulled joined letterforms apart on every section heading on the site. */
+[dir="ltr"] .section-tag, [dir="ltr"] .hero-kicker { letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; }
+/* ===== Reveal animation ===== */
+/* Only hidden when script.js is there to reveal it again (the "js" class
+   is set in each page's <head>); otherwise everything simply shows. */
+.js .reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== Responsive (Mobile First) ===== */
+/* Base styles above are written for small phones (~320px) and up.
+   Each breakpoint below progressively enhances the layout for larger viewports. */
+
+/* Phones — 360px+ */
+@media (min-width: 360px) {
+  /* The hero title's full phone size. Below 360px (the smallest phones) it
+     keeps the page-title size, 32px, so the headline still fits on two
+     lines instead of three or four. */
+  :root { --fs-display: 40px; --lh-display: 48px; }
+}
+
+/* Large phones — 480px+ */
+@media (min-width: 480px) {
+  .hero-actions .btn { flex: 0 1 auto; text-align: center; }
+  .nav-inner { gap: var(--space-2); }
+  .nav-actions { gap: var(--space-1); }
+}
+
+/* Tablets — 768px+ */
+@media (min-width: 768px) {
+  /* Type and spacing, step two. */
+  :root {
+    --fs-display: 56px; --lh-display: 64px;
+    --fs-h1: 40px;      --lh-h1: 48px;
+    --fs-lead: 20px;
+    --section-py: var(--space-10);
+    --gutter: var(--space-4);
+  }
+  .services-grid, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }
+  .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+  .hero-media { aspect-ratio: 16 / 10; max-height: none; }
+  .field-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Tablets only: two service cards side by side, so the third (the
+   "something special?" card) takes the whole row instead of half of it. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .service-card--cta { grid-column: 1 / -1; }
+}
+
+/* Laptops — 1024px+ */
+@media (min-width: 1024px) {
+  /* Type and spacing, step three. */
+  :root {
+    --fs-display: 72px; --lh-display: 80px;
+    --fs-h1: 48px;      --lh-h1: 56px;
+    --section-py: var(--space-12);
+    --gutter: var(--space-6);
+    --block-gap: var(--space-8);
+    --card-pad: var(--space-4);
+    --grid-gap: var(--space-4);
+  }
+  .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }
+  .nav-toggle { display: none; }
+  .nav-links {
+    position: static; width: auto; max-width: none; flex-direction: row; padding: 0; flex: 1 1 auto;
+    background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; transform: none; transition: none;
+    justify-content: flex-end;
+    visibility: visible;   /* desktop nav is always on screen */
+  }
+  .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g-info { padding-inline: var(--space-3) var(--space-2); padding-block: var(--space-2); }
+  .g-title { font-size: var(--fs-h2); line-height: var(--lh-h2); }
+  .g-price { font-size: var(--fs-small); line-height: var(--lh-small); }
+  /* Headline and film side by side; the film frame is upright beside it. */
+  .hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; }
+  .hero .container { width: 100%; }
+  .hero-inner { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: var(--space-8); }
+  .hero-media { order: 0; aspect-ratio: 4 / 5; max-height: calc(100svh - 176px); }
+  /* The upright frame shows the middle third of the wide film: keep the
+     woman at the rail (right of centre) in view. */
+  .hero-poster, .hero-video { object-position: 74% 50%; }
+  .logo-crest { height: 56px; }
+  .logo-name { height: 26px; }
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .about-inner { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: var(--space-8); }
+  .about-media { max-width: none; margin-inline: 0; }
+  .about-badge { left: auto; inset-inline-start: calc(-1 * var(--space-3)); transform: none; bottom: calc(-1 * var(--space-3)); }
+  .contact-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-8); }
+  .page-head { padding-top: calc(var(--space-16) + var(--space-4)); }   /* 160px */
+}
+
+/* Arabic line heights. Arabic needs taller lines than Latin - diacritics sit
+   above the letters and descenders reach further below - so these replace
+   the Latin values, still on the 8px grid. They come after the steps above
+   so that they win at every screen size. */
+[dir="rtl"] {
+  --lh-display: 48px; --lh-h1: 48px; --lh-h2: 40px; --lh-small: 32px;
+  --fs-eyebrow: 14px; --lh-eyebrow: 24px;   /* 12px is too small for Arabic */
+}
+@media (min-width: 360px) {
+  [dir="rtl"] { --lh-display: 56px; }
+}
+@media (min-width: 768px) {
+  [dir="rtl"] { --lh-display: 80px; --lh-h1: 56px; --lh-lead: 40px; }
+}
+@media (min-width: 1024px) {
+  [dir="rtl"] { --lh-display: 104px; --lh-h1: 72px; }
+}
+
+/* ===== Fonts =====
+   Hosted with the site, in fonts/ - fonts/README.md says where each file came
+   from and holds the licences (SIL Open Font License, which allows this).
+   A browser downloads only the files a page actually uses: a font that no
+   visible text asks for is never fetched, and each file covers one set of
+   characters (unicode-range), so a Swedish page never loads the Arabic
+   letters or the extra accented letters (latin-ext) unless it contains them.
+   The first few a visitor sees are also preloaded from each page's <head>. */
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/bodoni-moda-italic-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/bodoni-moda-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url('fonts/bodoni-moda-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url('fonts/bodoni-moda-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url('fonts/jost-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url('fonts/jost-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'El Messiri';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('fonts/el-messiri-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'El Messiri';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('fonts/el-messiri-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('fonts/tajawal-300-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('fonts/tajawal-300-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/tajawal-400-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/tajawal-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/tajawal-500-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/tajawal-500-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/tajawal-700-arabic.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/tajawal-700-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
